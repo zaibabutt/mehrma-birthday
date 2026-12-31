@@ -57,6 +57,54 @@ p{font-size:16px;line-height:1.8;color:#ffeef7;width:100%;max-width:470px}
 .letter{text-align:left;background:#fff8ee;color:#5b2140;border-radius:22px;padding:26px;max-width:470px;width:100%;line-height:1.9;font-style:italic;white-space:pre-line;min-height:330px}
 .gift{font-size:104px;cursor:pointer}
 small{color:#d9c7ff;margin-top:16px}
+
+ /* Mehrma Birth Moment Page */
+.birth-date{
+    font-size:clamp(25px,7vw,34px);
+    color:#ffd76a;
+    text-shadow:0 0 20px #ff9d00;
+    margin:15px 0;
+    font-style:italic;
+}
+
+.birth-time{
+    font-size:clamp(34px,10vw,48px);
+    color:#ffb6d9;
+    text-shadow:0 0 20px #ff4fa3;
+    margin:10px 0 25px;
+}
+
+.age-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    width:100%;
+    max-width:380px;
+    margin:20px auto;
+}
+
+.age-box{
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,215,106,.6);
+    border-radius:20px;
+    padding:20px 8px;
+    box-shadow:0 0 18px rgba(255,79,163,.2);
+}
+
+.age-number{
+    display:block;
+    font-size:clamp(30px,8vw,42px);
+    color:#ffd76a;
+    font-weight:bold;
+    text-shadow:0 0 15px gold;
+}
+
+.age-label{
+    display:block;
+    color:#ffb6d9;
+    font-size:15px;
+    margin-top:7px;
+}
 </style>
 </head>
 <body>
@@ -104,7 +152,64 @@ small{color:#d9c7ff;margin-top:16px}
 <button class="btn" id="noBtn" onmouseover="runNo()" ontouchstart="runNo();return false" onclick="runNo()">No</button>
 </div>
 </section>
+ 
+<section class="page" id="p5">
 
+    <div class="heart">💖</div>
+
+    <h2>The Day You Arrived ✨</h2>
+
+    <div class="card">
+
+        <p>A beautiful moment that changed everything...</p>
+
+        <div class="birth-date">
+            01 January 2026
+        </div>
+
+        <div class="birth-time">
+            04:45 AM 🕓
+        </div>
+
+        <p>
+            Time since our little Mehrma came into this world 🥹
+        </p>
+
+    </div>
+
+    <div class="age-grid">
+
+        <div class="age-box">
+            <span class="age-number" id="ageDays">0</span>
+            <span class="age-label">Days</span>
+        </div>
+
+        <div class="age-box">
+            <span class="age-number" id="ageHours">0</span>
+            <span class="age-label">Hours</span>
+        </div>
+
+        <div class="age-box">
+            <span class="age-number" id="ageMinutes">0</span>
+            <span class="age-label">Minutes</span>
+        </div>
+
+        <div class="age-box">
+            <span class="age-number" id="ageSeconds">0</span>
+            <span class="age-label">Seconds</span>
+        </div>
+
+    </div>
+
+    <p style="color:#ffb6d9;font-style:italic;">
+        Every second of your life is special. ❤️
+    </p>
+
+    <button class="btn" onclick="go(6)">
+        Continue → 💖
+    </button>
+
+</section>
 
 
 <section class="page" id="p6">
@@ -185,14 +290,67 @@ small{color:#d9c7ff;margin-top:16px}
 </section>
 
 <script>
-const PASSCODE='0312';
+const PASSCODE='0126';
 let current=0;
 function go(n){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById('p'+n).classList.add('active');
  current=n;window.scrollTo(0,0);
 }
+/* Mehrma's Live Age Counter */
 
+const mehrmaBirth = new Date(
+    '2026-01-01T04:45:00+05:00'
+).getTime();
+
+let mehrmaAgeInterval = null;
+
+function updateMehrmaAge(){
+
+    const now = Date.now();
+
+    let difference = Math.max(0, now - mehrmaBirth);
+
+    const days = Math.floor(difference / 86400000);
+
+    const hours = Math.floor(
+        (difference % 86400000) / 3600000
+    );
+
+    const minutes = Math.floor(
+        (difference % 3600000) / 60000
+    );
+
+    const seconds = Math.floor(
+        (difference % 60000) / 1000
+    );
+
+    document.getElementById('ageDays').innerText = days;
+
+    document.getElementById('ageHours').innerText = hours;
+
+    document.getElementById('ageMinutes').innerText = minutes;
+
+    document.getElementById('ageSeconds').innerText = seconds;
+
+}
+
+function startMehrmaAgeCounter(){
+
+    updateMehrmaAge();
+
+    if(mehrmaAgeInterval !== null){
+        clearInterval(mehrmaAgeInterval);
+    }
+
+    mehrmaAgeInterval = setInterval(
+        updateMehrmaAge,
+        1000
+    );
+
+}
+
+startMehrmaAgeCounter();
 /* 4 hearts */
 [['#ffd1e8','#ff5fa8','#c4005f'],['#ffe9b8','#ffb347','#d97706'],['#f3d1ff','#c084fc','#7e22ce'],['#ffc4c4','#ff4d6d','#a4133c']].forEach((c,i)=>{
  document.getElementById('heartsBox').insertAdjacentHTML('beforeend',`<div class="heart-item"><svg class="real-heart" viewBox="0 0 100 92" onclick="popHeart(this,${i})"><defs><radialGradient id="hg${i}" cx="35%" cy="28%"><stop offset="0%" stop-color="${c[0]}"/><stop offset="45%" stop-color="${c[1]}"/><stop offset="100%" stop-color="${c[2]}"/></radialGradient></defs><path d="M50 84 C20 62 6 44 6 27 C6 12 17 4 29 4 C39 4 47 10 50 18 C53 10 61 4 71 4 C83 4 94 12 94 27 C94 44 80 62 50 84 Z" fill="url(#hg${i})"/><ellipse cx="31" cy="24" rx="11" ry="7" fill="white" opacity=".65" transform="rotate(-24 31 24)"/></svg><div class="word" id="w${i}"></div></div>`);
@@ -258,8 +416,8 @@ function makeWish(){
  document.getElementById('wishBtn').style.display='none';
  document.getElementById('wishNext').style.display='inline-block';
 }
-const photos=['tahira1.jpeg','tahira2.jpeg','tahira3.jpeg','tahira4.jpeg'];
-const caps=['Always your cheerleader','Late night talks','Favorite detour','Coffee & laughter','Hum dono, besties forever 💖'];
+const photos=['1.jpeg','2.jpeg','3.jpeg','4.jpeg','5.jpeg','6.jpeg','7.jpeg','8.jpeg','9.jpeg','10.jpeg','11.jpeg','12.jpeg'];
+const caps=[' 💖'];
 let pi=0;
 function showPhoto(){
  const c=pi===4;
@@ -267,7 +425,7 @@ function showPhoto(){
  document.getElementById('collage').style.display=c?'block':'none';
  if(!c)document.getElementById('photo').src=photos[pi];
  document.getElementById('photoCap').innerText=caps[pi];
- document.getElementById('photoCount').innerText=(pi+1)+' / 5';
+ document.getElementById('photoCount').innerText=(pi+1)+' / 12';
  document.getElementById('photoNext').style.display=c?'inline-block':'none';
 }
 function nextPhoto(){if(pi<4){pi++;showPhoto();}}
@@ -279,15 +437,14 @@ document.addEventListener('touchend',e=>{
  const dx=e.changedTouches[0].clientX-touchX;
  if(dx<-40)nextPhoto();if(dx>40)prevPhoto();touchX=null;
 });
-const letterText=`Dearest Tahira,
-
-Happy New Year! 2026 me ek comment se shuru hone wali baat kab itni khaas ban gayi, pata hi nahi chala.
-
-janna ap sirf meri teammate nahi bni meri life ka sb se best part ho, ap meri bestie ho.ik sath bht maza ata hai ohh yaar jb ap care krti ho bht acha lgta me to melt hoty hoty bachti ho 🤭🤭😉😉 kahi or na bn jay na 🤭🤭.Mazak kr rhi ho mujh ap pr yaqeen hai . Yor are the best friend in me life 🥰💕💖 May this year bring you calm mornings, big wins, aur bohat saari khushiyan.
+const letterText=`Dearest Mahrma,
+Happy Birthday plus Happy new year bht khushi hai mashallah se 1 saal ki ho gai ho🥰 thank you so musch kahla bnanay ke liaya ye sb me bht acha ahsaas hai 😘 "Khala thori busy zaroor rehti hai, lekin tum uski favourite distractions mein se ek ho. ❤️" - "Tum aayi ho aur meri khala wali duty shuru ho gayi samjhta nhi koi. 😂💗"
+- "Khala ki jaan, tumhare saath dher saari masti karni hai."
+ May this year bring you calm mornings, big wins, aur bohat saari khushiyan.
 
 Keep shining just the way you do.
 
-From Zaiba ❤️`;
+From Zaiba khala ❤️`;
 let letterOpened=false;
 function openLetter(){
  if(letterOpened)return;letterOpened=true;
